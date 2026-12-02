@@ -16,7 +16,8 @@ optional window presets (among them **KosMos**, after the K'os Mos profile site)
   stays aligned.
 - **`Kos.Section(title, number?)`**: a section header, a drawn diamond, `01 / TITLE` in capitals and a rule to the
   right edge. It uses the monospaced font when the host sets `Kos.Mono = UiBuilder.MonoFontHandle`.
-- **`Kos.Segmented(id, ref index, options)`**: 2–4 joined toggle buttons for one choice, in place of a radio-button row.
+- **`Kos.Segmented(id, ref index, params options)`**: 2–4 joined toggle buttons for one choice, in place of a
+  radio-button row. Returns true on the frame the choice changes.
 - **`Kos.KeyValue(label, value, valueColor?)`**: a read-out row, muted label on the left and the value right-aligned
   (in `valueColor` when given).
 - **`Kos.Callout(text, color)`**: wrapped text with a coloured bar down its left edge, for alerts and notes.
@@ -44,16 +45,21 @@ optional window presets (among them **KosMos**, after the K'os Mos profile site)
   window gets no blur.
 - **MaterialKos** (opt-in): a Material Design 3 look from the same accent. `KosTheme.PushWindow(accent, material: true)`
   colours the window with M3 tonal roles (surfaces, containers, outline, state layers) and rounder windows, light or dark
-  like the user's theme. `MaterialKos.Button` (filled, tonal, outlined, text; optional leading Font Awesome icon), `MaterialKos.Switch` and `MaterialKos.Chip`
-  are the M3 controls, with two lively ones: `MaterialKos.GlowButton` (its edge catches a light that sits nearest the mouse
-  and travels slowly round at rest) and `MaterialKos.Slide` (slide to
-  confirm, for actions that must not happen by accident: drag the knob across, or hold Space/Enter on it for a second); they take their colours from whatever is pushed, so they also work under a plain accent or
-  Dalamud style. Tonal palettes use CIELAB LCh rather than M3's HCT, so hues can drift slightly from Google's tools.
+  like the user's theme. `MaterialKos.Button(label, kind, icon)` (`MaterialButton.Filled`, `Tonal`, `Outlined` or
+  `Text`; optional leading Font Awesome icon), `MaterialKos.Switch(label, ref value)` and the filter
+  `MaterialKos.Chip(label, ref selected)` are the M3 controls, with two lively ones: `MaterialKos.GlowButton(label)` (its
+  edge catches a light that sits nearest the mouse and travels slowly round at rest) and
+  `MaterialKos.Slide(label, width = 0)` (slide to confirm, for actions that must not happen by accident: drag the knob
+  across, or hold Space/Enter on it for a second; true on the frame it confirms). They take their colours from whatever
+  is pushed, so they also work under a plain accent or Dalamud style. Tonal palettes use CIELAB LCh rather than M3's HCT, so hues can drift slightly from Google's tools.
   `MaterialKos.Motion = false` (reduced motion) stops the glow's travel and makes the slide's knob go home at once
   instead of springing; a held key still creeps it across, because that is the hold's progress. Set it from Dalamud's
   Reduce motion every frame: `MaterialKos.Motion = !pluginInterface.UiBuilder.ShouldUseReducedMotion;`
 - **`KosGallery.Draw()`**: every component in every state and every preset, for the in-game visual check. The host plugin
   calls it from its own debug section.
+- Small helpers: `KosTheme.Label(accent)` gives the name to show in a settings combo ("Dalamud style" for the
+  default), `KosTheme.Flair` is the drawn extras of the preset in force (null under Dalamud style) for a plugin's own
+  widgets, and `KosColor` exposes the pure colour maths (`Mix`, `Over`, `Luminance`, `Contrast`, `Accent`).
 
 ### What it is not meant to do
 
@@ -69,7 +75,7 @@ optional window presets (among them **KosMos**, after the K'os Mos profile site)
 
 KosLib is **source-included**: a plugin adds it as a git submodule at `KosLib/` and compiles `KosLib/src/*.cs` into its
 own assembly. There is no `KosLib.dll`, so nothing extra goes into the plugin zip and two plugins can't clash over an
-assembly version. Each plugin pins its own KosLib commit.
+assembly version. Each plugin pins its own KosLib commit. StripDeathroll14 and KosHome include it this way.
 
 Preset colours are derived from the live `WindowBg` and `Text` of the user's style: surfaces under text are the accent
 mixed 54–86% toward the window background, the header family is a mid grey (`Text` mixed 60% toward `WindowBg`) at
@@ -196,6 +202,8 @@ are checked by building an adopting plugin, and visually through the gallery in 
 | `src/KosTheme.cs` | `KosTheme.Push`, `KosTheme.PushWindow` (and the active `Flair`), `KosTheme.Frost`, `Label`, the slot → `ImGuiCol` maps |
 | `src/KosGallery.cs` | The in-game gallery |
 | `tests/KosLib.Tests/` | xUnit tests for `KosColor.cs` and `MaterialKos.cs` |
+| `.github/workflows/tests.yml` | Runs the tests on every push and pull request |
+| `.github/workflows/pin-bump.yml` | The shared pin-bump workflow plugins call from `library-pins.yml` |
 | `plan.md` | Design plan and milestones |
 
 ## Licence
