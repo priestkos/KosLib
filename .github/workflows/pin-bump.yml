@@ -9,6 +9,9 @@ name: Library pin bump
 #      to main and dispatches the consumer's Build workflow so the new HEAD has a CI run of its own;
 #   4. on a build or test failure opens one issue naming the library commits, so the hourly retry stays quiet until the
 #      library moves on.
+# The Dalamud SDK is verified against KosLib/dalamud-sdk.json at the consumer's (moved) KosLib pin. When that file is not
+# there yet (only another library moved this hour, and the consumer's KosLib pin predates the file), the run skips the
+# build with a warning and retries next hour, rather than failing and opening a sticky "blocked" issue.
 # The push uses GITHUB_TOKEN, so it does not start the consumer's push-triggered Release: a pin bump alone never cuts a
 # plugin release; the next real push ships it.
 # Caller needs: permissions contents: write, issues: write, actions: write.
@@ -113,12 +116,25 @@ jobs:
           done
           git diff --cached --stat
 
+      - name: Find the Dalamud SDK pin
+        id: pin
+        shell: bash
+        run: |
+          if [ -f KosLib/dalamud-sdk.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::KosLib/dalamud-sdk.json is not at this KosLib pin yet (its bump waits for a passed KosLib Tests run); retrying next hour"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up .NET
+        if: steps.pin.outputs.present == 'true'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
 
       - name: Install the Dalamud development distribution
+        if: steps.pin.outputs.present == 'true'
         shell: pwsh
         run: |
           $dest = Join-Path $env:APPDATA 'XIVLauncher\addon\Hooks\dev'
@@ -134,13 +150,16 @@ jobs:
           Remove-Item dalamud.zip
 
       - name: Build the plugin against the new pins
+        if: steps.pin.outputs.present == 'true'
         run: dotnet build "${{ inputs.project }}" -c Release
 
       - name: Run the plugin's tests
+        if: steps.pin.outputs.present == 'true'
         shell: pwsh
         run: ${{ inputs.test-command }}
 
       - name: Commit and push the pins
+        if: steps.pin.outputs.present == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
