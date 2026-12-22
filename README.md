@@ -140,6 +140,8 @@ library's own Tests run passed on that commit, it moves the pin, builds the plug
 the pin commit to `main` and starts the plugin's Build. If the build or tests fail, it opens one "Library pin bump
 blocked" issue instead and leaves those library commits alone until the library moves again. A pin bump doesn't cut
 a plugin release; the next real push ships it. The caller grants `contents`, `issues` and `actions: write`.
+The library's code is built and tested in a job with a read-only token; separate jobs that never check a library out
+push the pin or open the issue. A change to `pin-bump.yml` reaches a plugin only when its `uses:` SHA is moved by hand.
 
 The files spell out their own `using`s and `#nullable enable`, so they compile whether or not the plugin turns on
 `ImplicitUsings` or `Nullable`. `KosAccent` is public (a plugin's public configuration class stores it); every other

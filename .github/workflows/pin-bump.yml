@@ -5,10 +5,14 @@ name: Library pin bump
 #   1. compares every submodule whose URL is github.com/priestkos/* with that library's main (cheap Ubuntu job);
 #   2. skips a library commit whose own Tests run has not passed yet (retried next hour), or one that already has an
 #      open "Library pin bump blocked" issue in the consumer;
-#   3. otherwise moves the pins, builds the plugin (Release) and runs its tests on Windows, then pushes the pin commit
-#      to main and dispatches the consumer's Build workflow so the new HEAD has a CI run of its own;
-#   4. on a build or test failure opens one issue naming the library commits, so the hourly retry stays quiet until the
-#      library moves on.
+#   3. otherwise moves the pins, builds the plugin (Release) and runs its tests on Windows (verify job);
+#   4. when that passed, commits the pins to main and dispatches the consumer's Build workflow so the new HEAD has a CI
+#      run of its own (commit job);
+#   5. on a build or test failure opens one issue naming the library commits, so the hourly retry stays quiet until the
+#      library moves on (report job).
+# Library code is compiled and run only in the verify job, whose token is read-only and is not saved in its checkout. The
+# jobs that can write never check a library out: they take the commit ids from the check job, which ran before any
+# library code did. Keep it that way: never hand a value from verify to a job that writes, other than pass or fail.
 # The Dalamud SDK is verified against KosLib/dalamud-sdk.json at the consumer's (moved) KosLib pin. When that file is not
 # there yet (only another library moved this hour, and the consumer's KosLib pin predates the file), the run skips the
 # build with a warning and retries next hour, rather than failing and opening a sticky "blocked" issue.
@@ -80,18 +84,20 @@ jobs:
           done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' || true)
           echo "changes=${changes# }" >> "$GITHUB_OUTPUT"
 
-  bump:
+  verify:
     needs: check
     if: needs.check.outputs.changes != ''
     runs-on: windows-latest
     permissions:
-      contents: write
-      issues: write
-      actions: write
+      contents: read # this job runs library code: never give it more
+    outputs:
+      moved: ${{ steps.move.outputs.moved }}
+      built: ${{ steps.pin.outputs.present }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
+          persist-credentials: false
 
       - name: Move the pins
         id: move
@@ -100,7 +106,6 @@ jobs:
           CHANGES: ${{ needs.check.outputs.changes }}
         run: |
           set -euo pipefail
-          : > "$RUNNER_TEMP/subject" ; : > "$RUNNER_TEMP/body" ; : > "$RUNNER_TEMP/title"
           for change in $CHANGES; do
             IFS='=' read -r path old new <<<"$change"
             shallow=$(git -C "$path" rev-parse --is-shallow-repository)
@@ -108,13 +113,9 @@ jobs:
             else git -C "$path" fetch --quiet --no-tags origin main; fi
             git -C "$path" checkout --quiet "$new"
             git add "$path"
-            printf '%s %s -> %s, ' "$path" "${old:0:7}" "${new:0:7}" >> "$RUNNER_TEMP/subject"
-            printf '%s@%s ' "$path" "${new:0:7}" >> "$RUNNER_TEMP/title"
-            { echo "$path ${old:0:7}..${new:0:7}:"
-              git -C "$path" log --oneline --no-decorate "$old..$new" 2>/dev/null | sed 's/^/  /' || echo "  (old pin is not an ancestor of main)"
-              echo; } >> "$RUNNER_TEMP/body"
           done
           git diff --cached --stat
+          echo "moved=true" >> "$GITHUB_OUTPUT"
 
       - name: Find the Dalamud SDK pin
         id: pin
@@ -158,17 +159,40 @@ jobs:
         shell: pwsh
         run: ${{ inputs.test-command }}
 
+  commit:
+    needs: [check, verify]
+    if: needs.verify.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (no submodules: see the header)
+
       - name: Commit and push the pins
-        if: steps.pin.outputs.present == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          CHANGES: ${{ needs.check.outputs.changes }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          subject=$(sed 's/, $//' "$RUNNER_TEMP/subject")
-          git commit --quiet -m "chore: library pins $subject" \
+          subject=""
+          : > "$RUNNER_TEMP/body"
+          for change in $CHANGES; do
+            IFS='=' read -r path old new <<<"$change"
+            git update-index --cacheinfo "160000,$new,$path" # moves the gitlink without the library's files
+            subject="$subject$path ${old:0:7} -> ${new:0:7}, "
+            slug=$(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk -v p="$path" '$2 == p {print $1}')
+            slug=$(git config -f .gitmodules --get "${slug%.path}.url"); slug=${slug#*github.com/}; slug=${slug%.git}
+            { echo "$path ${old:0:7}..${new:0:7}:"
+              gh api "repos/$slug/compare/$old...$new" --jq '.commits | reverse[] | "  \(.sha[0:7]) \(.commit.message | split("\n")[0])"' \
+                || echo "  (the commit list could not be read)"
+              echo; } >> "$RUNNER_TEMP/body"
+          done
+          git diff --cached --stat
+          git commit --quiet -m "chore: library pins ${subject%, }" \
             -m "Automatic pin bump (library-pins workflow): the plugin built in Release and its tests passed at these pins." \
             -m "$(cat "$RUNNER_TEMP/body")"
           if ! git push origin HEAD:main; then
@@ -179,13 +203,28 @@ jobs:
           fi
           if gh workflow view build.yml >/dev/null 2>&1; then gh workflow run build.yml --ref main; fi
 
+  report:
+    needs: [check, verify]
+    if: failure() && needs.verify.result == 'failure' && needs.verify.outputs.moved == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
       - name: Open an issue so the hourly retry waits for the library to move
-        if: failure() && steps.move.outcome == 'success'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHANGES: ${{ needs.check.outputs.changes }}
         run: |
-          title="Library pin bump blocked: $(sed 's/ $//' "$RUNNER_TEMP/title")"
+          set -euo pipefail
+          title="Library pin bump blocked:"
+          : > "$RUNNER_TEMP/body"
+          for change in $CHANGES; do
+            IFS='=' read -r path old new <<<"$change"
+            title="$title $path@${new:0:7}"
+            echo "$path ${old:0:7}..${new:0:7}" >> "$RUNNER_TEMP/body"
+          done
           {
             echo "The hourly library pin bump could not move these pins: the build or the tests failed."
             echo
