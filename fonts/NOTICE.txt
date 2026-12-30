@@ -1,0 +1,404 @@
+KosLib | Third-party font notices
+
+Unmodified Regular font files. Keep these notices with the fonts.
+Ebook adaptations and collection: Nico Verbruggen
+https://github.com/nicoverbruggen/ebook-fonts/tree/f875aca16d3e871a01af52c854b67bc7f7abce9d
+Original paths: fonts/core/ and fonts/extra/ (basenames retained).
+AtkinsonHyperlegible-Regular.ttf and OFL-Atkinson.txt: Atlas14/Atlas14/Assets/Fonts.
+
+The SIL Open Font License 1.1 below applies to the OFL entries, not to
+Cartisse.
+
+FONT CREDITS
+
+Cartisse-Regular.ttf  |  Bitstream Charter terms
+Source: fonts/core/Cartisse-Regular.ttf
+Copyright (c) 1989-1992, Bitstream Inc., Cambridge, MA.
+Copyright (c) 2009, 2010, 2011, 2012 Andrey V. Panov
+Copyright (c) 2013-2024 Michael Sharpe
+Copyright (c) 2025-2026 Nico Verbruggen
+
+Cartisse is based on XCharter, itself an extension of Bitstream Charter.
+Cartisse contains metrics modifications and removes selected ligatures.
+
+Libron-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/Libron-Regular.ttf
+Newsreader (c) 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Readerly (c) 2026 Nico Verbruggen (https://github.com/nicoverbruggen/readerly)
+Libron (c) 2026 Nico Verbruggen (https://github.com/nicoverbruggen/libron)
+
+Libron is a modified version of Readerly with reduced serifs.
+
+NV_Bitter-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/NV_Bitter-Regular.ttf
+Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)
+Design: Sol Matas, and Bitter project Authors
+Trademark: Bitter is a trademark of Sol Matas (www.solmatas.com).
+
+NV_Charis-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/NV_Charis-Regular.ttf
+Copyright (c) 1997-2025 SIL Global
+Design: Walt Agee, Miriam Martin, Annie Olsen, Victor Gaultney, Lorna Priest, Alan Ward, Bob Hallissy, Martin Hosken, Sharon Correll, Jon Coblentz, Jonathan Kew, David Raymond
+Trademark: Charis is a trademark of SIL Global.
+Copyright (c) 1997-2025 SIL Global (https://www.sil.org/) with Reserved Font Names "Charis" and "SIL".
+
+NV_Garamond-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/NV_Garamond-Regular.ttf
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+Design: Georg Duffner and Octavio Pardo
+
+NV_Jost-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/NV_Jost-Regular.ttf
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+
+NV_Palatium-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/NV_Palatium-Regular.ttf
+Copyright 2014 by (URW)++ Design & Development.
+Copyright 2019 by Daniel Benjamin Miller.
+Copyright (c) 2014, 2015 by (URW)++ Design & Development
+Copyright (c) 2019, 2020 by Daniel Benjamin Miller
+The original Palatino design was created by Hermann Zapf.
+https://github.com/dbenjaminmiller/domitian (OFL option)
+
+Sourcerer-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/core/Sourcerer-Regular.ttf
+Source Serif 4 (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+Sourcerer (c) 2026 Nico Verbruggen (https://github.com/nicoverbruggen/sourcerer)
+
+NV_Alegreya-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Alegreya-Regular.ttf
+Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+Design: Juan Pablo del Peral
+
+NV_Alizar-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Alizar-Regular.ttf
+Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
+Design: Jacques Le Bailly
+
+NV_Ancizar_Sans-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Ancizar_Sans-Regular.ttf
+Copyright 2014 The Ancizar Sans Project Authors (https://github.com/UNAL-OMD/UNAL-Ancizar)
+Design: Cesar Puertas, Viviana Monsalve, Julian Moncada, Julian Prieto, Jose Castro, Mariel Hernandez, Felipe Aragon, Sara Alarcon, Raul Aponte
+
+NV_Ancizar_Serif-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Ancizar_Serif-Regular.ttf
+Copyright 2014 The Ancizar Serif Project Authors (https://github.com/UNAL-OMD/UNAL-Ancizar)
+Design: Cesar Puertas, Viviana Monsalve, Julian Moncada, Julian Prieto, Jose Castro, Felipe Aragon, Mariel Hernandez, Sara Alarcon, Raul Aponte
+
+NV_Andada-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Andada-Regular.ttf
+Copyright 2011 The Andada Pro Project Authors (https://github.com/huertatipografica/Andada)
+Design: Carolina Giovagnoli
+Trademark: Andada Pro is a trademark of Carolina Giovagnoli (huertatipografica.com.ar).
+
+NV_Basker-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Basker-Regular.ttf
+Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville)
+Design: Alexis Faudot, Rémi Forte, Morgane Pierson, Rafael Ribas, Tanguy Vanlaeys, Rosalie Wagner, Thomas Huot-Marchand
+
+NV_Cardo-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Cardo-Regular.ttf
+Copyright (c) 2002-2011, David J. Perry (hospes02@scholarsfonts.net)
+Design: David J. Perry
+Trademark: Cardo is a trademark of David J. Perry.
+
+NV_Castoro-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Castoro-Regular.ttf
+Copyright 2020 The Castoro Project Authors (https://github.com/TiroTypeworks/Castoro)
+Design: John Hudson with Paul Hanslow and Kaja Słojewska.
+Trademark: Castoro is a trademark of Tiro Typeworks Ltd..
+
+NV_Charis_Literacy-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Charis_Literacy-Regular.ttf
+Copyright (c) 1997-2025 SIL Global
+Design: Walt Agee, Miriam Martin, Annie Olsen, Victor Gaultney, Lorna Priest, Alan Ward, Bob Hallissy, Martin Hosken, Sharon Correll, Jon Coblentz, Jonathan Kew, David Raymond
+Trademark: Charis is a trademark of SIL Global.
+Copyright (c) 1997-2025 SIL Global (https://www.sil.org/) with Reserved Font Names "Charis" and "SIL".
+
+NV_Charis_Old_Style-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Charis_Old_Style-Regular.ttf
+Copyright (c) 1997-2025 SIL Global
+Design: Walt Agee, Miriam Martin, Annie Olsen, Victor Gaultney, Lorna Priest, Alan Ward, Bob Hallissy, Martin Hosken, Sharon Correll, Jon Coblentz, Jonathan Kew, David Raymond
+Trademark: Charis is a trademark of SIL Global.
+Copyright (c) 1997-2025 SIL Global (https://www.sil.org/) with Reserved Font Names "Charis" and "SIL".
+
+NV_Clara-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Clara-Regular.ttf
+Séamas Ó Brógáin, 2015
+
+NV_Disleksio-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Disleksio-Regular.ttf
+OpenDyslexic (c) 2019 Abbie Gonzalez (https://opendyslexic.org)
+Disleksio (c) 2026 Nico Verbruggen (https://github.com/nicoverbruggen/disleksio)
+Design: Abbie Gonzalez
+Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiec...port@abbiecod.es),
+with Reserved Font Name OpenDyslexic UT.
+Disleksio is a separate fork of OpenDyslexic UT as sourced from nicoverbruggen/odys-compare, with modifications by Nico Verbruggen.
+Copyright (c) 12/2012 - 2019
+
+NV_Elstob-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Elstob-Regular.ttf
+Copyright (c) 2024 Peter S. Baker
+Design: Peter S. Baker
+
+NV_Erewhon-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Erewhon-Regular.ttf
+Copyright (c) 1989, 1991 Adobe Systems Incorporated.  All Rights Reserved. Utopia is either a registered trademark or trademark of Adobe Systems Incorporated in the United States and/or other countries. Used under license. The Utopia fonts are freely available; see http://tug.org/fonts/utopia.
+
+Cyrillic: Copyright (c) 2008-2012 Andrey V. Panov (panov@canopus.iacp.dvo.ru).
+
+Greek: Copyright (C) 2003-2004 GUTenberg
+
+All modifications and additions are Copyright (c) 2014--2020, Michael Sharpe
+Copyright 1989, 1991 Adobe Systems Incorporated. All rights reserved.
+Utopia is either a registered trademark or trademark of Adobe Systems
+Incorporated in the United States and/or other countries. Used under
+license.
+
+Copyright (c) 2008-2012 Andrey V. Panov (panov@canopus.iacp.dvo.ru),
+with Reserved Font Name Heuristica.
+
+NV_Gentium-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Gentium-Regular.ttf
+Copyright (c) 2003-2025 SIL Global
+Design: Victor Gaultney, Jon Coblentz, Sharon Correll, Lorna Evans, Bob Hallissy, Martin Hosken, Annie Olsen, David Raymond, Iska Routamaa, Becca Spalinger, Alan Ward
+Trademark: Gentium is a trademark of SIL Global.
+Copyright (c) 2003-2025 SIL Global (https://www.sil.org/) with Reserved Font Names "Gentium" and "SIL".
+
+NV_Georsio-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Georsio-Regular.ttf
+Copyright 2019 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)
+Design: Eben Sorkin
+Trademark: Gelasio is a trademark of Sorkin Type Co.
+
+NV_Halcyon-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Halcyon-Regular.ttf
+Copyright 2016 The Merriweather Project Authors (sorkintype@gmail.com), with Reserved Font Name "Merriweather".
+Design: Eben Sorkin
+Trademark: Merriweather is a trademark of Sorkin Type Co.
+
+NV_Ibarra-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Ibarra-Regular.ttf
+Copyright 2007 The Ibarra Real Nova Project Authors (https://github.com/googlefonts/ibarrareal)
+Design: Jose Maria Ribagorda & Octavio Pardo
+
+NV_Junius-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Junius-Regular.ttf
+Copyright (c) 1998-2025 by Peter S. Baker
+Design: Peter S. Baker
+
+NV_Kierkegaard-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Kierkegaard-Regular.ttf
+Copyright 2025 The Kierkegaard Font Project Authors (https://github.com/jrgdrs/Kierkegaard)
+Design: Jörg Drees
+
+NV_Libertinus-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Libertinus-Regular.ttf
+Design: Philipp H. Poll, Khaled Hosny
+Copyright © 2012-2024 The Libertinus Project Authors,
+with Reserved Font Name "Linux Libertine", "Biolinum", "STIX Fonts".
+https://github.com/alerque/libertinus/blob/master/OFL.txt
+
+NV_Literata-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Literata-Regular.ttf
+Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
+Design: Latin by Veronika Burian and Jose Scaglione. Greek by Irene Vlachou. Cyrillic by Vera Evstafieva.
+Trademark: Literata is a trademark of Google Inc.
+
+NV_Lodestar-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Lodestar-Regular.ttf
+Copyright (c) 2014, Cooper Hewitt Smithsonian Design Museum (cooperhewitt.org)
+Design: Village Type and Design LLC
+Trademark: Cooper Hewitt is a trademark of Cooper Hewitt Smithsonian Design Museum.
+
+NV_Membo-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Membo-Regular.ttf
+Copyright (c) David J. Perry, 2002-2011. All rights reserved. Copyright (c) Michael Sharpe, 2013-2015
+Design: David J. Perry, Michael Sharpe
+
+NV_Newsreader-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Newsreader-Regular.ttf
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Design: Hugues Gentile
+Trademark: Newsreader is a registered trademark of Production Systems SAS.
+
+NV_NinePoint-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_NinePoint-Regular.ttf
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Design: Hugues Gentile
+Trademark: Newsreader is a registered trademark of Production Systems SAS.
+
+NV_Publica-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Publica-Regular.ttf
+Copyright © 2010 ParaType Ltd. All rights reserved.
+Design: A.Korolkova, O.Umpeleva, V.Yefimov
+Trademark: PT Serif is a trademark of the ParaType Ltd.
+Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans", "PT Serif" and "ParaType".
+
+NV_Publica_Wide-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Publica_Wide-Regular.ttf
+Copyright © 2010 ParaType Ltd. All rights reserved.
+Design: A.Korolkova, O.Umpeleva, V.Yefimov
+Trademark: PT Serif is a trademark of the ParaType Ltd.
+Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans", "PT Serif" and "ParaType".
+
+NV_Sable-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Sable-Regular.ttf
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Design: Olga Karpushina, Alexei Vanyashin (Cyrillic)
+Trademark: Lora is a trademark of Cyreal.
+
+NV_Scarlet-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Scarlet-Regular.ttf
+Copyright (c) 2010, Sebastian Kosch (sebastian@aldusleaf.org),
+Additions and modifications copyright (c) 2015--23, Michael Sharpe (msharpe@ucsd.edu)
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: http://scripts.sil.org/OFL
+
+NV_Tabula-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Tabula-Regular.ttf
+Copyright 2020 IBM Corp. All rights reserved.
+Design: Mike Abbink, Paul van der Laan, Pieter van Rosmalen
+Trademark: IBM Plex(r) is a trademark of IBM Corp, registered in many jurisdictions worldwide.
+
+NV_Technical-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Technical-Regular.ttf
+Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
+Design: Ross Mills, John Hudson & Paul Hanslow, Tiro Typeworks Ltd; with prior portions MicroPress Inc., and Coen Hoffman.
+Trademark: STIX Fonts and STIX Two are trademarks of The Institute of Electrical and Electronics Engineers, Inc.
+
+NV_Yrsa-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Yrsa-Regular.ttf
+Copyright 2015 The Yrsa-Rasa Project Authors (https://github.com/rosettatype/yrsa-rasa/)
+Design: Anna Giedrys (Yrsa+Rasa design), David Brezina (Yrsa art-direction, Rasa art-direction, design)
+Trademark: Yrsa and Rasa are trademarks of Rosetta Type Foundry s.r.o.
+
+NV_Zilla_Slab-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/NV_Zilla_Slab-Regular.ttf
+Copyright 2017, The Mozilla Foundation
+Design: Typotheque.com
+Trademark: Zilla is a trademark of The Mozilla Corporation
+
+Readerly-Regular.ttf  |  SIL OFL 1.1
+Source: fonts/extra/Readerly-Regular.ttf
+Newsreader (c) 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+Readerly (c) 2026 Nico Verbruggen (https://github.com/nicoverbruggen/readerly)
+
+AtkinsonHyperlegible-Regular.ttf  |  SIL OFL 1.1
+Copyright 2020 Braille Institute of America, Inc.
+Design: Elliott Scott, Megan Eiswerth, Linus Boman, Theodore Petrosky
+
+CARTISSE | https://github.com/nicoverbruggen/cartisse/blob/main/LICENSE
+
+Copyright (c) 1989-1992, Bitstream Inc., Cambridge, MA.
+Copyright (c) 2009, 2010, 2011, 2012 Andrey V. Panov
+Copyright (c) 2013-2024 Michael Sharpe
+
+This font is an extension of Bitstream Charter, whose original license is reproduced below, as required under the terms of that license. The extension provides small caps, oldstyle figures and superior figures in all four styles, accompanied by LaTeX font support files.
+
+---
+
+You are hereby granted permission under all Bitstream propriety rights
+to use, copy, modify, sublicense, sell, and redistribute the 4 Bitstream
+Charter (r) Type 1 outline fonts and the 4 Courier Type 1 outline fonts
+for any purpose and without restriction; provided, that this notice is
+left intact on all copies of such fonts and that Bitstream's trademark
+is acknowledged as shown below on all unmodified copies of the 4 Charter
+Type 1 fonts.
+
+BITSTREAM CHARTER is a registered trademark of Bitstream Inc.
+
+SIL OFL 1.1 | All OFL entries, including Atkinson Hyperlegible
+
+Copyright 2020 Braille Institute of America, Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)fonts/*-Regular.ttf" LogicalName="KosLib.Fonts.%(Filename)%(Extension)" />
+    <None Include="$(MSBuildThisFileDirectory)fonts/NOTICE.txt" Link="KosFonts/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

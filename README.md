@@ -68,7 +68,7 @@ optional window presets (among them **KosMos**, after the K'os Mos profile site)
   inside the window that pushes it. The whole-window palette is a separate call a plugin offers as a setting, off by
   default. KosMos's night card fill is drawn by `Kos.Card` itself, and only on a dark theme.
 - Touch the game: no hooks, signatures, `ClientStructs`, IPC or game state. Pure UI.
-- Ship fonts, textures, a window base class or a navigation framework.
+- Bundle fonts by default, ship textures, or supply a window base class or navigation framework.
 - Register commands. Each plugin carries its own copy, so two plugins registering the same command would collide.
 
 ## How it works
@@ -146,6 +146,32 @@ push the pin or open the issue. A change to `pin-bump.yml` reaches a plugin only
 The files spell out their own `using`s and `#nullable enable`, so they compile whether or not the plugin turns on
 `ImplicitUsings` or `Nullable`. `KosAccent` is public (a plugin's public configuration class stores it); every other
 type is `internal`. `KosAccent` values are saved as numbers, so they are pinned and only ever appended.
+
+## Optional font selection
+
+Existing plugins keep their current font. To offer the 44 regular faces (including Libron and Atkinson Hyperlegible),
+add `<Import Project="KosLib/KosFonts.props" />` inside the plugin project. This embeds the whole pack, not just
+one choice. Include `KosFonts/NOTICE.txt` in the distribution. Georgia is listed only if present in the system
+fonts folder; it is never bundled. Without the import, only Default and any available Georgia are offered.
+
+Create one `KosFontPicker` per independent selection with `new KosFontPicker(pluginInterface.UiBuilder.FontAtlas)`.
+Keep it for the lifetime of the window and dispose it on unload. In `Draw`, on the UI thread:
+
+```csharp
+// fontKey is a string field, initially "". Save the key, not a list index.
+if (picker.Combo("Font", ref fontKey)) SaveSettings(); // host's own save routine
+using (picker.Push(fontKey))
+{
+    ImGui.TextUnformatted("The quick brown fox 0123456789");
+    // Draw the rest of the content here.
+}
+if (picker.Error != null) ImGui.TextUnformatted("Font unavailable. Select Default, then try again.");
+```
+
+Call `Push` every frame, even if the settings panel is hidden. Finish the scope before switching or disposing.
+Default, missing keys and pending loads leave the current font in place. A custom face uses 17 px before scaling,
+with Japanese fallback, icons and game symbols. Font selection never changes the accent. Check actual glyphs and
+atlas rebuilds in game; the offline tests check resource loading, not rendering.
 
 ## Tests
 
